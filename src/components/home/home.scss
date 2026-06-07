@@ -80,7 +80,7 @@
             color: $text-light-1;
 
             #key-skills-header {
-                font-size: calc(1.5rem + 1vw);
+                font-size: calc(1.25rem + 1vw);
 
                 .star-icon {
                     color: $yellow-color;
@@ -88,11 +88,17 @@
                 }
             }
 
-            li {
-                list-style: none;
-                font-family: "Noto Sans Mono", monospace;
-                font-size: calc(1rem + 0.3vw);
-                font-weight: 600;
+            ul {
+                padding: 0.25rem 1rem;
+                margin: 0;
+
+                li {
+                    list-style: none;
+                    font-family: "Noto Sans Mono", monospace;
+                    font-size: calc(0.875rem + 0.3vw);
+                    font-weight: 600;
+                    line-height: 1.875rem;
+                }
             }
         }
 
