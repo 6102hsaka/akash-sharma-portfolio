@@ -47,6 +47,12 @@ export const certificates: ICertificate[] = [
 
 export const internshipExperience: IExperience[] = [
     {
+        role: "Technical Content Writer Intern",
+        company: "GeeksforGeeks",
+        startDate: "August, 2019",
+        endDate: "December, 2020",
+    },
+    {
         role: "Full Stack Intern",
         company: "Cognizant",
         startDate: "January, 2020",
@@ -62,10 +68,16 @@ export const internshipExperience: IExperience[] = [
 
 export const fulltimeExperience: IExperience[] = [
     {
+        role: "Software Engineer",
+        company: "Apple",
+        startDate: "February, 2026",
+        endDate: "Present",
+    },
+    {
         role: "Engineer II",
         company: "Powerschool",
         startDate: "September, 2023",
-        endDate: "Present",
+        endDate: "February, 2026",
     },
     {
         role: "Full Stack Engineer",

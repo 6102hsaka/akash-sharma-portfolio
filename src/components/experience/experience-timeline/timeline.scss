@@ -6,7 +6,7 @@
     padding: 1rem 0.5rem;
     background-color: $bg-dark-2;
     border-radius: 0.8rem;
-    box-shadow: 0.5rem 0.5rem 0.4rem $bg-shadow-1;
+    box-shadow: 0.25rem 0.25rem 0.4rem $bg-shadow-1;
     opacity: 0;
     transform: translateY(10rem);
 
@@ -28,10 +28,17 @@
             padding-left: 1rem;
             padding-bottom: 1rem;
             border-left: 0.1rem dashed $text-light-2;
-        }
 
-        .experience-timeline:last-child {
-            border-left: none;
+            .role {
+                font-size: 1.125rem;
+                font-weight: 600;
+            }
+
+            .duration {
+                margin-top: 0.25rem;
+                font-size: 0.875rem;
+                font-weight: 400;
+            }
         }
 
         .experience-timeline::before {
@@ -42,7 +49,7 @@
             width: 0.6rem;
             border-radius: 50%;
             background: $text-light-2;
-            transform: translateY(0.3rem);
+            transform: translateY(100%);
         }
     }
 }
