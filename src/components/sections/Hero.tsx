@@ -1,4 +1,4 @@
-﻿import React from "react";
+﻿import React, { useEffect, useState } from "react";
 import { FiArrowRight, FiArrowUpRight, FiMail } from "react-icons/fi";
 import { SiGithub, SiLeetcode, SiLinkedin } from "react-icons/si";
 import { messages } from "../../data/messages";
@@ -8,6 +8,12 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { IconLink } from "../ui/IconLink";
 import * as styles from "./Hero.module.css";
+
+function calculateYearsSince(startYear: number, startMonth: number, now = new Date()): number {
+    const totalMonths =
+        (now.getFullYear() - startYear) * 12 + (now.getMonth() + 1 - startMonth);
+    return Math.max(1, Math.floor(totalMonths / 12));
+}
 
 function renderSocialIcon(id: SocialLink["id"]) {
     switch (id) {
@@ -23,6 +29,14 @@ function renderSocialIcon(id: SocialLink["id"]) {
 }
 
 export function Hero() {
+    const [yearsExp, setYearsExp] = useState(() =>
+        calculateYearsSince(profile.careerStart.year, profile.careerStart.month)
+    );
+
+    useEffect(() => {
+        setYearsExp(calculateYearsSince(profile.careerStart.year, profile.careerStart.month));
+    }, []);
+
     return (
         <section id="top" className={styles.hero} aria-labelledby="hero-heading">
             <div className={styles.intro}>
@@ -89,7 +103,9 @@ export function Hero() {
                     </div>
                     <div className={styles.glanceMeta}>
                         <span className={styles.eyebrow}>{messages.hero.glance.eyebrow}</span>
-                        <span className={styles.yearsValue}>{messages.hero.glance.yearsValue}</span>
+                        <span className={styles.yearsValue}>
+                            {messages.hero.glance.yearsValue(yearsExp)}
+                        </span>
                         <span className={styles.yearsLabel}>{messages.hero.glance.yearsLabel}</span>
                     </div>
                 </div>
@@ -99,9 +115,13 @@ export function Hero() {
                         <dt className={styles.rowLabel}>{messages.hero.glance.previouslyLabel}</dt>
                         <dd className={styles.rowValue}>{messages.hero.glance.previouslyValue}</dd>
                     </div>
-                    <div className={styles.glanceRow}>
+                    <div className={`${styles.glanceRow} ${styles.glanceRowDivider}`}>
                         <dt className={styles.rowLabel}>{messages.hero.glance.focusLabel}</dt>
                         <dd className={styles.rowValue}>{messages.hero.glance.focusValue}</dd>
+                    </div>
+                    <div className={styles.glanceRow}>
+                        <dt className={styles.rowLabel}>{messages.hero.glance.exploringLabel}</dt>
+                        <dd className={styles.rowValue}>{messages.hero.glance.exploringValue}</dd>
                     </div>
                 </dl>
             </Card>

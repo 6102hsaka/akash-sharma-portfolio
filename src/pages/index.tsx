@@ -6,7 +6,6 @@ import { profile } from "../data/portfolio";
 import { useTheme } from "../hooks/useTheme";
 import { Navbar } from "../components/sections/Navbar";
 import { Hero } from "../components/sections/Hero";
-import { About } from "../components/sections/About";
 import { Experience } from "../components/sections/Experience";
 import { Writing } from "../components/sections/Writing";
 import { Skills } from "../components/sections/Skills";
@@ -27,10 +26,9 @@ function HomePage() {
             <div className="page-container">
                 <main id="main" className={styles.main}>
                     <Hero />
-                    <About />
                     <Experience />
-                    <Writing />
                     <Skills />
+                    <Writing />
                     <Certifications />
                     <Contact />
                 </main>
@@ -69,14 +67,14 @@ export const Head: HeadFC = () => (
         <meta property="og:title" content="Akash Sharma — Software Engineer" />
         <meta
             property="og:description"
-            content="Building fast web apps, Spring backend services, and AI-enabled engineering workflows."
+            content="Crafting scalable backends with Spring, responsive UIs with React, and practical AI features that ship to production."
         />
         <meta property="og:image" content="https://akash-sharma-portfolio.web.app/profile.jpg" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Akash Sharma — Software Engineer" />
         <meta
             name="twitter:description"
-            content="Building fast web apps, Spring backend services, and AI-enabled engineering workflows."
+            content="Crafting scalable backends with Spring, responsive UIs with React, and practical AI features that ship to production."
         />
         <meta name="twitter:image" content="https://akash-sharma-portfolio.web.app/profile.jpg" />
         <script

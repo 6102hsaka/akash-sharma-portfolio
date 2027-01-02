@@ -1,10 +1,9 @@
 export type ThemeMode = "dark" | "light";
 
 export type NavSectionId =
-    | "about"
     | "experience"
-    | "writing"
     | "skills"
+    | "writing"
     | "certifications"
     | "contact";
 
@@ -21,12 +20,6 @@ export interface SocialLink {
     href: string;
     ariaLabel: string;
     external: boolean;
-}
-
-export interface AboutStat {
-    label: string;
-    value: string;
-    caption: string;
 }
 
 export interface ExperienceHighlight {
@@ -58,7 +51,6 @@ export interface Article {
     url: string;
     topic: string;
     kind: "written" | "improved";
-    summary?: string;
 }
 
 export interface SkillGroup {

@@ -57,7 +57,7 @@ export function Contact() {
                 <p className={styles.description}>{messages.contact.description}</p>
 
                 <div className={styles.ctaGroup}>
-                    <Button variant="primary" fullWidthMobile onClick={handleCopyEmail}>
+                    <Button variant="primary" onClick={handleCopyEmail}>
                         {copied ? (
                             <FiCheck size={16} aria-hidden="true" />
                         ) : (
@@ -65,7 +65,7 @@ export function Contact() {
                         )}
                         <span>{messages.contact.copyEmailCta}</span>
                     </Button>
-                    <Button href={`mailto:${profile.email}`} variant="secondary" fullWidthMobile>
+                    <Button href={`mailto:${profile.email}`} variant="secondary">
                         <span>{messages.contact.sendMessageCta}</span>
                         <FiArrowUpRight size={15} aria-hidden="true" />
                     </Button>

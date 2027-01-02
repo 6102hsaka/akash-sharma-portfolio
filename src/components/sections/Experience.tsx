@@ -1,7 +1,6 @@
 ﻿import React from "react";
 import { messages } from "../../data/messages";
 import { earlierExperience, fullTimeExperience } from "../../data/portfolio";
-import { Badge } from "../ui/Badge";
 import { Card } from "../ui/Card";
 import { Section } from "../ui/Section";
 import * as styles from "./Experience.module.css";
@@ -67,11 +66,7 @@ export function Experience() {
                             ) : null}
 
                             {item.tags ? (
-                                <div className={styles.tags}>
-                                    {item.tags.map((tag) => (
-                                        <Badge key={tag}>{tag}</Badge>
-                                    ))}
-                                </div>
+                                <p className={styles.tags}>{item.tags.join(" · ")}</p>
                             ) : null}
                         </Card>
                     </div>

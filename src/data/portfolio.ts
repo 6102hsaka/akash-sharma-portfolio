@@ -1,5 +1,4 @@
 import type {
-    AboutStat,
     Article,
     AzureCertification,
     EarlierRole,
@@ -18,6 +17,7 @@ export const profile = {
     name: "Akash Sharma",
     email: "akashsharma15105@gmail.com",
     avatarSrc: "/profile.jpg",
+    careerStart: { year: 2021, month: 1 },
     resumeUrl:
         "https://drive.google.com/file/d/1RIm1JiEtqsKphXtKiJtvbfs-VIm_RExa/view?usp=sharing",
     githubUrl: "https://github.com/6102hsaka",
@@ -26,10 +26,9 @@ export const profile = {
 } as const;
 
 export const navItems: NavItem[] = [
-    { id: "about", label: "About", href: "#about" },
     { id: "experience", label: "Experience", href: "#experience" },
-    { id: "writing", label: "Writing", href: "#writing" },
     { id: "skills", label: "Skills", href: "#skills" },
+    { id: "writing", label: "Writing", href: "#writing" },
     { id: "certifications", label: "Certs", href: "#certifications" },
     { id: "contact", label: "Contact", href: "#contact", isButton: true },
 ];
@@ -62,19 +61,6 @@ export const socialLinks: SocialLink[] = [
         href: `mailto:${profile.email}`,
         ariaLabel: `Send email to ${profile.email}`,
         external: false,
-    },
-];
-
-export const aboutStats: AboutStat[] = [
-    {
-        label: "Experience",
-        value: "5+ yrs",
-        caption: "Full-time engineering",
-    },
-    {
-        label: "Certifications",
-        value: "5×",
-        caption: "Azure & Snowflake",
     },
 ];
 
@@ -211,8 +197,6 @@ export const writtenArticles: Article[] = [
         url: "https://www.geeksforgeeks.org/completablefuture-in-java/",
         topic: "Java · Concurrency",
         kind: "written",
-        summary:
-            "Guide to asynchronous programming in Java using CompletableFuture pipelines and composition.",
     },
     {
         id: "max-sum-k-deletions",
@@ -220,8 +204,6 @@ export const writtenArticles: Article[] = [
         url: "https://www.geeksforgeeks.org/maximum-sum-after-k-consecutive-deletions/",
         topic: "Algorithms · Arrays",
         kind: "written",
-        summary:
-            "Sliding-window optimization approach for maximizing subarray sums after removing k consecutive elements.",
     },
     {
         id: "increasing-subsequences",
@@ -229,8 +211,6 @@ export const writtenArticles: Article[] = [
         url: "https://www.geeksforgeeks.org/print-all-increasing-subsequence-of-a-list/",
         topic: "Algorithms · Recursion",
         kind: "written",
-        summary:
-            "Recursive exploration and backtracking strategy to enumerate all strictly increasing subsequences.",
     },
     {
         id: "hamming-code-java",
@@ -238,7 +218,6 @@ export const writtenArticles: Article[] = [
         url: "https://www.geeksforgeeks.org/hamming-code-implementation-in-java/",
         topic: "Java · CS Fundamentals",
         kind: "written",
-        summary: "Error-detection and single-bit correction encoding implemented from scratch in Java.",
     },
 ];
 
@@ -308,7 +287,7 @@ export const azureCertifications: AzureCertification[] = [
         code: "DP-900",
         title: "Azure Data Fundamentals",
         issuer: "Microsoft",
-        url: "https://www.credly.com/badges/8ba2be47-923b-4d56-b614-abe92910a2a1/public_url",
+        url: "https://www.credly.com/badges/8ba2be47-923b-4d56-b614-abe92910a2a1",
         badgeSrc: "/dp900.webp",
         badgeAlt: "Microsoft Certified Azure Data Fundamentals badge",
     },
@@ -330,7 +309,7 @@ export const snowflakeCredentials: SnowflakeCredential[] = [
         issuer: "Snowflake",
         issued: "Jul 2025",
         credentialId: "d4f0c9dc-ebd9-4eb9-b15c-cf2cb9466e09#acc.zjrGPxVf",
-        url: "https://achieve.snowflake.com/d4f0c9dc-ebd9-4eb9-b15c-cf2cb9466e09",
+        url: "https://achieve.snowflake.com/d4f0c9dc-ebd9-4eb9-b15c-cf2cb9466e09#acc.zjrGPxVf",
     },
     {
         id: "snowflake-dww",
@@ -338,6 +317,6 @@ export const snowflakeCredentials: SnowflakeCredential[] = [
         issuer: "Snowflake",
         issued: "Jul 2025",
         credentialId: "48afb386-0940-42b0-839a-f8ce07e9005a#acc.jwHcGlgr",
-        url: "https://achieve.snowflake.com/48afb386-0940-42b0-839a-f8ce07e9005a",
+        url: "https://achieve.snowflake.com/48afb386-0940-42b0-839a-f8ce07e9005a#acc.jwHcGlgr",
     },
 ];
