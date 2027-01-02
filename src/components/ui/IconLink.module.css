@@ -1,0 +1,25 @@
+@layer components {
+    .iconLink {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-md);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        transition:
+            border-color var(--duration-fast) var(--ease-out),
+            background-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out),
+            transform var(--duration-fast) var(--ease-out);
+
+        &:hover {
+            border-color: var(--border-strong);
+            background-color: var(--surface-elevated);
+            color: var(--text);
+            transform: translateY(-1px);
+        }
+    }
+}

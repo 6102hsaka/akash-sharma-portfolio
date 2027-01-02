@@ -9,8 +9,8 @@
  */
 module.exports = {
     siteMetadata: {
-        title: `Akash Sharma Porfolio`,
-        description: `Akash Sharma Portfolio webapp build using react js, gatsby, sass, firebase`,
+        title: `Akash Sharma — Software Engineer`,
+        description: `Portfolio of Akash Sharma, a Software Engineer focused on fast web applications, Spring backend services, serverless AWS architectures, and AI-enabled engineering workflows.`,
         siteUrl: `https://akash-sharma-portfolio.web.app/`,
     },
     plugins: [

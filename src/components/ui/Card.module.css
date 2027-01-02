@@ -1,0 +1,51 @@
+@layer components {
+    .card {
+        position: relative;
+        overflow: hidden;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        transition:
+            border-color var(--duration-fast) var(--ease-out),
+            background-color var(--duration-fast) var(--ease-out),
+            transform var(--duration-fast) var(--ease-out);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity var(--duration-base) var(--ease-out);
+            background: radial-gradient(
+                320px circle at var(--mx, 50%) var(--my, 50%),
+                color-mix(in srgb, var(--accent) 11%, transparent),
+                transparent 65%
+            );
+        }
+    }
+
+    .interactive:hover,
+    .interactive:focus-within {
+        border-color: var(--border-strong);
+        background-color: var(--surface-elevated);
+        transform: translateY(-2px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .card:hover::before {
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .interactive:hover,
+        .interactive:focus-within {
+            transform: none;
+        }
+
+        .card::before {
+            display: none;
+        }
+    }
+}

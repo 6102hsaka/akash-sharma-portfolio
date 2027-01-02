@@ -1,0 +1,9 @@
+@layer components {
+    .footer {
+        padding-block: 1.75rem 2.5rem;
+        border-block-start: 1px solid var(--border);
+        text-align: center;
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+    }
+}

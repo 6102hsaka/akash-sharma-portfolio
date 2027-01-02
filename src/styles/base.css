@@ -1,0 +1,62 @@
+@layer base {
+    html {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        scroll-padding-top: calc(var(--nav-height) + 1.25rem);
+        overflow-x: clip;
+    }
+
+    body {
+        min-height: 100dvh;
+        background-color: var(--bg);
+        background-image: var(--glow-1), var(--glow-2);
+        background-repeat: no-repeat;
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        transition:
+            background-color var(--duration-base) var(--ease-out),
+            color var(--duration-base) var(--ease-out);
+        overflow-x: clip;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+        position: fixed;
+        inset-block-start: -4rem;
+        inset-inline-start: 1rem;
+        z-index: 100;
+        padding: 0.625rem 1rem;
+        background-color: var(--accent);
+        color: var(--accent-text);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        border-radius: var(--radius-md);
+        transition: inset-block-start var(--duration-fast) var(--ease-out);
+
+        &:focus {
+            inset-block-start: 1rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}

@@ -1,0 +1,23 @@
+@layer components {
+    .toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        background-color: transparent;
+        color: var(--text-secondary);
+        transition:
+            border-color var(--duration-fast) var(--ease-out),
+            background-color var(--duration-fast) var(--ease-out),
+            color var(--duration-fast) var(--ease-out);
+
+        &:hover {
+            border-color: var(--border-strong);
+            background-color: var(--surface-elevated);
+            color: var(--text);
+        }
+    }
+}

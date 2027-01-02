@@ -1,0 +1,39 @@
+@layer utilities {
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .page-container {
+        width: min(100%, var(--container-max));
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition:
+            opacity var(--duration-reveal) var(--ease-out),
+            transform var(--duration-reveal) var(--ease-out);
+    }
+
+    .reveal[data-visible="true"] {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}

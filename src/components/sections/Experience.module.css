@@ -1,0 +1,148 @@
+@layer components {
+    .timeline {
+        position: relative;
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid var(--border-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .roleItem {
+        position: relative;
+    }
+
+    .roleCard {
+        padding: clamp(1.25rem, 2.5vw, 1.5rem);
+    }
+
+    .dot {
+        position: absolute;
+        inset-inline-start: -1.84rem;
+        inset-block-start: 1.65rem;
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: var(--radius-full);
+        background-color: var(--border-strong);
+        box-shadow: 0 0 0 4px var(--bg);
+        z-index: 1;
+    }
+
+    .dotCurrent {
+        background-color: var(--accent);
+    }
+
+    .roleHeader {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .roleTitle {
+        font-size: var(--text-xl);
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+    }
+
+    .companyCurrent {
+        color: var(--accent);
+    }
+
+    .companyPast {
+        color: var(--text-secondary);
+    }
+
+    .duration {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        color: var(--text-muted);
+        white-space: nowrap;
+    }
+
+    .summary {
+        margin-block-start: 0.6rem;
+        font-size: var(--text-sm);
+        line-height: 1.65;
+        color: var(--text-secondary);
+    }
+
+    .highlights {
+        margin-block-start: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+    }
+
+    .highlightItem {
+        font-size: var(--text-sm);
+        line-height: 1.65;
+        color: var(--text-secondary);
+    }
+
+    .highlightStrong {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    .tags {
+        margin-block-start: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .earlierGroup {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding-block-start: 0.5rem;
+    }
+
+    .earlierHeading {
+        font-family: var(--font-mono);
+        font-size: var(--text-xs);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+    }
+
+    .earlierCard {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .earlierRow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.85rem 1.25rem;
+        font-size: var(--text-sm);
+
+        & + & {
+            border-block-start: 1px solid var(--border);
+        }
+    }
+
+    .earlierCompany {
+        color: var(--text-secondary);
+    }
+
+    @media (min-width: 680px) {
+        .timeline {
+            padding-inline-start: 2rem;
+        }
+
+        .dot {
+            inset-inline-start: -2.34rem;
+        }
+
+        .roleHeader {
+            flex-direction: row;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+    }
+}
