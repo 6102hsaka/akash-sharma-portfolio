@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "akash-sharma-portfolio"
-  }
+  },
+  "targets": {
+    "akash-sharma-portfolio": {
+      "hosting": {
+        "public-site": [
+          "akash-sharma-portfolio"
+        ],
+        "preview-site": [
+          "portfolio-akash-sharma"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

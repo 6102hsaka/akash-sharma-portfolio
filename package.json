@@ -27,6 +27,8 @@
         "start": "gatsby develop",
         "serve": "gatsby serve",
         "clean": "gatsby clean",
+        "deploy:public": "firebase deploy --only hosting:public-site",
+        "deploy:preview": "firebase deploy --only hosting:preview-site",
         "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
     },
     "eslintConfig": {

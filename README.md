@@ -1,46 +1,83 @@
-# Getting Started with Create React App
+# Akash Sharma — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio website built with **Gatsby 5**, **React**, **TypeScript**, and **CSS Modules**, hosted on **Firebase Hosting**.
 
-## Available Scripts
+- **Live:** https://akash-sharma-portfolio.web.app
+- **Preview:** https://portfolio-akash-sharma.web.app
 
-In the project directory, you can run:
+## Highlights
 
-### `npm start`
+- Responsive layout with dark (default) and light themes and persistent preference
+- Self-hosted variable Latin fonts (`Inter` and `JetBrains Mono`) in `static/fonts/` with preload hints
+- Modern CSS architecture using `@layer` (`reset`, `tokens`, `base`, `components`, `utilities`)
+- Centralized, configurable copy and portfolio data (no hardcoded text in components)
+- Dynamic years-of-experience calculation from `profile.careerStart` (Jan 2021)
+- Sections: **Hero (At a glance)**, **Experience**, **Skills**, **Writing (GeeksforGeeks)**, **Certifications (Azure & Snowflake)**, and **Contact**
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Project Structure
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```text
+src/
+├── components/
+│   ├── sections/     # Hero, Navbar, Experience, Skills, Writing, Certifications, Contact, Footer, ThemeToggle
+│   └── ui/           # Reusable primitives (Badge, Button, Card, ExternalLink, IconLink, Section, SnowflakeIcon)
+├── data/
+│   ├── messages.ts   # All UI copy, headings, labels, CTAs, and aria-labels
+│   └── portfolio.ts  # Profile, nav items, experience, articles, skills, and certifications
+├── hooks/            # useTheme, useInView, useActiveSection, useScrollProgress, useSpotlight
+├── pages/            # index.tsx (with Gatsby Head SEO/OG/JSON-LD), 404.tsx
+├── styles/           # layers.css, reset.css, tokens.css, fonts.css, base.css, utilities.css, global.css
+├── types/            # TypeScript definitions
+└── html.js           # Custom HTML template (no-flash theme init + font preloads)
 
-### `npm test`
+static/
+├── fonts/            # inter-latin.woff2, jetbrains-mono-latin.woff2
+├── profile.jpg
+├── favicon.svg
+└── *.webp            # Microsoft Azure certification badges
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Updating Content
 
-### `npm run build`
+- Edit [src/data/messages.ts](src/data/messages.ts) to change UI text, labels, or headings.
+- Edit [src/data/portfolio.ts](src/data/portfolio.ts) to update links, roles, articles, skills, certifications, or `profile.careerStart`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Scripts
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# Start development server
+npm run develop
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# Type-check
+npx tsc --noEmit
 
-### `npm run eject`
+# Build static site into public/
+npm run build
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Serve production build locally (default: http://localhost:9000)
+npm run serve
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Clean Gatsby cache and public/
+npm run clean
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Deployment (Firebase Hosting)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Multi-site targets are configured in `.firebaserc` and `firebase.json` (both serve `public/`):
 
-## Learn More
+- `preview-site` → `portfolio-akash-sharma` (includes `X-Robots-Tag: noindex, nofollow`)
+- `public-site` → `akash-sharma-portfolio`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Build first, then deploy:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm run build
+
+# Deploy to preview site
+npm run deploy:preview
+npm run deploy:preview -- -m "Preview update message"
+
+# Deploy to public site
+npm run deploy:public
+npm run deploy:public -- -m "Release message"
+```
